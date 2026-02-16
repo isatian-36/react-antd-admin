@@ -56,7 +56,7 @@ const routes: AppRouteRecordRaw[] = [
 				handle: {
 					icon: "EyeOutlined",
 					title: $t("common.menu.commonVisible"),
-					roles: ["common"],
+					roles: ["operator"],
 				},
 			},
 		],

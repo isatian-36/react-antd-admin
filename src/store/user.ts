@@ -3,7 +3,7 @@ import { fetchUserInfo } from "#src/api/user";
 
 import { create } from "zustand";
 
-const initialState = {
+const initialState: UserState = {
 	id: "",
 	avatar: "",
 	username: "",
@@ -11,19 +11,20 @@ const initialState = {
 	phoneNumber: "",
 	description: "",
 	roles: [],
-	// menus: [],
 };
 
 type UserState = UserInfoType;
 
 interface UserAction {
 	getUserInfo: () => Promise<UserInfoType>
+	setUserInfo: (userInfo: UserInfoType) => void
+	hasRole: (role: string) => boolean
 	reset: () => void
 };
 
 export const useUserStore = create<UserState & UserAction>()(
 
-	set => ({
+	(set, get) => ({
 		...initialState,
 
 		getUserInfo: async () => {
@@ -33,6 +34,14 @@ export const useUserStore = create<UserState & UserAction>()(
 			});
 			return response.result;
 		},
+
+		setUserInfo: (userInfo) => {
+			set({
+				...userInfo,
+			});
+		},
+
+		hasRole: role => get().roles.includes(role),
 
 		reset: () => {
 			return set({

@@ -4,9 +4,9 @@ import { ADMIN_TOKEN } from "./constants";
 import { resultSuccess } from "./utils";
 
 /**
- * roles：页面级别权限，这里模拟二种 "admin"、"common"
+ * roles：页面级别权限，这里模拟二种 "admin"、"operator"
  * admin：管理员角色
- * common：普通角色
+ * operator：运营角色
  */
 
 const systemManagementRouter = {

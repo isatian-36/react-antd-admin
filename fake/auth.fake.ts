@@ -13,16 +13,18 @@ export default defineFakeRoute([
 		// statusCode: 400,
 		// response: () => ({ code: 404, message: "Not found" }),
 		response: ({ body }) => {
-			if (body.username !== "common") {
+			if (body.username !== "operator") {
 				return resultSuccess({
 					token: ADMIN_TOKEN,
 					refreshToken: ADMIN_REFRESH_TOKEN,
+					role: "admin",
 				});
 			}
 			else {
 				return resultSuccess({
 					token: COMMON_TOKEN,
 					refreshToken: COMMON_REFRESH_TOKEN,
+					role: "operator",
 				});
 			}
 		},
@@ -39,9 +41,9 @@ export default defineFakeRoute([
 		method: "post",
 		response: ({ body }) => {
 			if (body.refreshToken === ADMIN_REFRESH_TOKEN) {
-				return resultSuccess({ token: ADMIN_TOKEN, refreshToken: ADMIN_REFRESH_TOKEN });
+				return resultSuccess({ token: ADMIN_TOKEN, refreshToken: ADMIN_REFRESH_TOKEN, role: "admin" });
 			}
-			return resultSuccess({ token: COMMON_TOKEN, refreshToken: COMMON_REFRESH_TOKEN });
+			return resultSuccess({ token: COMMON_TOKEN, refreshToken: COMMON_REFRESH_TOKEN, role: "operator" });
 		},
 	},
 	{

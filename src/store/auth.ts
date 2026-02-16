@@ -9,9 +9,10 @@ import { getAppNamespace } from "#src/utils/get-app-namespace";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-const initialState = {
+const initialState: AuthState = {
 	token: "",
 	refreshToken: "",
+	role: "operator",
 };
 
 type AuthState = AuthType;
