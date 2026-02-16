@@ -30,7 +30,7 @@ export default defineFakeRoute([
 					email: "<EMAIL>",
 					phoneNumber: "9876543210",
 					description: "employee",
-					roles: ["common"],
+					roles: ["operator"],
 				});
 			}
 		},
